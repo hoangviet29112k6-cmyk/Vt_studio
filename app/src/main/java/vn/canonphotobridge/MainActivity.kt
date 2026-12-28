@@ -27,7 +27,7 @@ class MainActivity : Activity() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == permissionAction) {
                 val device = usbDeviceExtra(intent)
-                val granted = intent.getBooleanExtra(UsbManager.EXTRA_USB_PERMISSION_GRANTED, false)
+                val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
                 if (device != null && granted) openAndInspect(device)
                 else status.text = "USB permission not granted. Reconnect the camera and try again."
             } else if (intent.action == UsbManager.ACTION_USB_DEVICE_ATTACHED) scanUsb()
@@ -51,6 +51,7 @@ class MainActivity : Activity() {
         scanUsb()
     }
 
+    @Suppress("DEPRECATION")
     private fun registerUsbReceiver() {
         val filter = IntentFilter().apply {
             addAction(permissionAction)
@@ -58,7 +59,7 @@ class MainActivity : Activity() {
             addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
         }
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(usbReceiver, filter, RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") registerReceiver(usbReceiver, filter)
+        else registerReceiver(usbReceiver, filter)
     }
 
     private fun buildScreen() {
