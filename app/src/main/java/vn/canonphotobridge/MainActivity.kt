@@ -17,6 +17,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 
@@ -105,8 +106,8 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; weightSum = 1f }
-        brand.addView(label("VT / STUDIO", 11f, 0xFFB8FF3B.toInt(), true))
-        brand.addView(label("CANON PHOTO LAB", 22f, 0xFFFFFFFF.toInt(), true).apply { setPadding(0, dp(2), 0, 0) })
+        brand.addView(label("FCC-FUSHICO", 22f, 0xFFFFFFFF.toInt(), true))
+        brand.addView(label("CLB TRUYỀN THÔNG  •  PHOTO STUDIO", 9f, 0xFFB8FF3B.toInt(), true).apply { setPadding(0, dp(3), 0, 0) })
         top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         top.addView(label("PUNK\nEDITION", 10f, 0xFFFF4F9A.toInt(), true).apply {
             gravity = Gravity.CENTER
@@ -122,9 +123,18 @@ class MainActivity : Activity() {
             setBackgroundTintList(null)
             elevation = dp(3).toFloat()
         }
-        val heroTag = label("●  EVENT TETHERING / ANDROID", 10f, 0xFFB8FF3B.toInt(), true)
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.fushico_logo)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "Fushico camera club logo"
+        }
+        hero.addView(logo, LinearLayout.LayoutParams(dp(112), dp(112)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            bottomMargin = dp(12)
+        })
+        val heroTag = label("FCC-FUSHICO  /  EVENT PHOTO STUDIO", 10f, 0xFFB8FF3B.toInt(), true)
         hero.addView(heroTag)
-        hero.addView(label("SHOOT.\nTRANSFER.\nCREATE.", 34f, 0xFFFFFFFF.toInt(), true).apply {
+        hero.addView(label("CAPTURE.\nCONNECT.\nCREATE.", 32f, 0xFFFFFFFF.toInt(), true).apply {
             setPadding(0, dp(12), 0, dp(7))
             letterSpacing = 0.02f
         })
@@ -188,7 +198,7 @@ class MainActivity : Activity() {
         addStep(steps, "04", "PRESET / FRAME / LOGO", "In development • event-ready export", false)
         root.addView(steps)
 
-        root.addView(label("DARK MODE  •  NEON ENERGY  •  BUILT FOR EVENTS", 9f, 0xFF777184.toInt(), true).apply {
+        root.addView(label("FCC-FUSHICO  •  BÌNH TĨNH – HỒNG ĐÀ – CÒN NỮA", 9f, 0xFF777184.toInt(), true).apply {
             gravity = Gravity.CENTER
             setPadding(0, dp(22), 0, dp(4))
         })
