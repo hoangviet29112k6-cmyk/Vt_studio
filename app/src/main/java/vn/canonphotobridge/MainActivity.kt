@@ -198,7 +198,7 @@ class MainActivity : Activity() {
         addStep(steps, "04", "PRESET / FRAME / LOGO", "In development • event-ready export", false)
         root.addView(steps)
 
-        root.addView(label("FCC-FUSHICO  •  BÌNH TĨNH – HỒNG ĐÀ – CÒN NỮA", 9f, 0xFF777184.toInt(), true).apply {
+        root.addView(label("FCC-FUSHICO ° BÌNH TĨNH - HÓNG ĐI - CÒN NỮA", 9f, 0xFF777184.toInt(), true).apply {
             gravity = Gravity.CENTER
             setPadding(0, dp(22), 0, dp(4))
         })
